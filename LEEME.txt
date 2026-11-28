@@ -1,0 +1,39 @@
+BUEN PUERTO V50 — PUBLICACIÓN EN VERCEL
+
+ESTRUCTURA QUE DEBE QUEDAR EN LA RAÍZ DEL PROYECTO:
+- index.html
+- vercel.json
+- pt-br/
+    - index.html
+- buen_puerto_v45_assets/
+    - hero-3.webp
+    - hero-4.webp
+    - hero-5.webp
+    - hero-6.webp
+
+IMPORTANTE:
+No subas únicamente el archivo index.html. Debes desplegar TODO el contenido de este paquete,
+manteniendo las carpetas y sus nombres. En particular, la carpeta pt-br debe quedar al mismo
+nivel que index.html, no dentro de otra carpeta adicional.
+
+SI USAS GITHUB + VERCEL:
+1. Descomprime este ZIP en tu computadora.
+2. Copia el CONTENIDO de la carpeta (no la carpeta contenedora buen_puerto_v50) a la raíz
+   del repositorio conectado a Vercel.
+3. Confirma que index.html, vercel.json, pt-br/ y buen_puerto_v45_assets/ aparecen juntos
+   en la raíz del repositorio.
+4. Haz commit y push; espera a que Vercel termine el deployment.
+5. Prueba:
+   https://buenpuerto.online/
+   https://buenpuerto.online/pt-br/
+
+SI USAS VERCEL CLI:
+Ejecuta el deploy desde la carpeta donde están index.html y vercel.json.
+
+La configuración vercel.json incluye rutas explícitas para /pt-br y /pt-br/.
+La página portuguesa también ajusta las rutas de sus imágenes para que carguen desde la carpeta
+de assets situada en la raíz.
+
+NOTA:
+Este paquete corrige la estructura y configuración de publicación. No puede publicar por sí
+solo en tu cuenta de Vercel: es necesario desplegarlo en el proyecto conectado al dominio.

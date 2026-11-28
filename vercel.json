@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/pt-br",
+      "destination": "/pt-br/index.html"
+    },
+    {
+      "source": "/pt-br/",
+      "destination": "/pt-br/index.html"
+    }
+  ]
+}
