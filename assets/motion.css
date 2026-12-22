@@ -1,0 +1,65 @@
+
+:root{--bp-v40-line:rgba(217,178,92,.82);--bp-v40-glow:rgba(123,170,157,.2)}
+/* Intentional polish: motion communicates connection, never blocks interaction. */
+.story{isolation:isolate}
+.story-v40-route{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible;opacity:.9}
+.story-v40-route path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.story-v40-route .route-halo{stroke:var(--bp-v40-glow);stroke-width:18;filter:blur(7px)}
+.story-v40-route .route-line{stroke:var(--bp-v40-line);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .12s linear}
+.story-v40-route .route-dot{fill:var(--sand);filter:drop-shadow(0 0 9px rgba(217,178,92,.65))}
+.story-copy-inner{position:relative}
+.story-kicker{transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.story-title{text-wrap:balance;transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.story-v40-ready .story-kicker,.story-v40-ready .story-title{will-change:transform,opacity}
+.story-v40-ready .story-kicker{transform:translateY(calc((1 - var(--bp-story-progress,0))*12px));opacity:calc(.62 + var(--bp-story-progress,0)*.38)}
+.story-v40-ready .story-title{transform:translateY(calc((1 - var(--bp-story-progress,0))*18px));}
+/* Buttons and cards: responsive feedback with no new dependencies. */
+:where(a,button,[role="button"],.node,.project-card,.step){-webkit-tap-highlight-color:transparent}
+:where(a,button,[role="button"]):focus-visible{outline:2px solid var(--sage);outline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+ :where(a,button,[role="button"]){transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,background-color .28s ease,border-color .28s ease}
+ .node,.project-card,.step{transition:transform .42s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease}
+ .node:hover,.project-card:hover,.step:hover{transform:translateY(-5px)}
+}
+@media(max-width:700px){.story-v40-route{opacity:.55}.story-note{right:20px;top:22px;font-size:.55rem}.story-progress{left:15px;height:88px}.story-title{max-width:13ch}}
+@media(prefers-reduced-motion:reduce){
+ .story-v40-route{display:none!important}.story-kicker,.story-title,:where(a,button,[role="button"]),.node,.project-card,.step{transition:none!important;animation:none!important;transform:none!important}
+}
+
+/* V53 — Mobile ecosystem: compact horizontal card rail */
+@media (max-width: 767px){
+  .eco{padding:76px 0 82px!important}
+  .eco-head{display:block!important;gap:0!important}
+  .eco-head .eco h2,.eco-head h2{font-size:clamp(2.35rem,10vw,3.5rem)!important;line-height:.98!important;margin:14px 0 14px!important;max-width:12ch}
+  .eco-head .section-copy{font-size:.94rem;line-height:1.55;max-width:38ch;margin:0}
+  .nodes{
+    display:flex!important;flex-wrap:nowrap!important;gap:12px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    margin:28px -20px 0!important;padding:4px 20px 18px!important;
+    border-top:0!important;scroll-snap-type:x mandatory;
+    scroll-padding-left:20px;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;overscroll-behavior-x:contain;
+  }
+  .nodes::-webkit-scrollbar{display:none}
+  .nodes>.node{
+    flex:0 0 min(76vw,290px)!important;width:min(76vw,290px)!important;
+    min-height:208px!important;height:208px!important;
+    padding:20px 20px 24px!important;margin:0!important;
+    border:1px solid rgba(16,45,55,.12)!important;border-radius:16px!important;
+    background:linear-gradient(145deg,#fbfaf6,#f1f4ee)!important;
+    box-shadow:0 8px 22px rgba(16,45,55,.055)!important;
+    scroll-snap-align:start;overflow:hidden!important;
+    transform:none!important;clip-path:none!important;filter:none!important;
+  }
+  .nodes>.node:nth-child(n+2){border-left:1px solid rgba(16,45,55,.12)!important}
+  .nodes>.node .node-icon{width:48px!important;height:48px!important;margin:8px 0 0!important;transform:none!important}
+  .nodes>.node .node-icon svg{width:42px!important;height:42px!important}
+  .nodes>.node h3{font-size:1.65rem!important;margin:15px 0 7px!important;letter-spacing:-.045em}
+  .nodes>.node p{font-size:.86rem;line-height:1.45;max-width:25ch}
+  .nodes>.node>b{font-size:.58rem}
+  .nodes>.node:after{right:16px;bottom:15px}
+  .nodes>.maps-service{flex-basis:min(76vw,290px)!important}
+  .eco-modal{padding:12px!important}
+  .eco-modal-panel{max-height:88svh!important;overflow-y:auto!important}
+}
+

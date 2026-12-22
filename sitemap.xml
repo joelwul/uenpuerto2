@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.buenpuerto.online/</loc></url>
-  <url><loc>https://www.centroelprogreso.cl/</loc></url>
-  <url><loc>https://nuevohuevo.com.ar/</loc></url>
-  <url><loc>https://www.noraescultura.com/</loc></url>
-  <url><loc>https://www.salonflow.click/</loc></url>
-  <url><loc>https://proyectogallinero.site/products/librodigital</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://buenpuerto.online/</loc><xhtml:link rel="alternate" hreflang="es" href="https://buenpuerto.online/"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://buenpuerto.online/pt-br/"/><xhtml:link rel="alternate" hreflang="en" href="https://buenpuerto.online/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://buenpuerto.online/"/></url>
+<url><loc>https://buenpuerto.online/pt-br/</loc><xhtml:link rel="alternate" hreflang="es" href="https://buenpuerto.online/"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://buenpuerto.online/pt-br/"/><xhtml:link rel="alternate" hreflang="en" href="https://buenpuerto.online/en/"/></url>
+<url><loc>https://buenpuerto.online/en/</loc><xhtml:link rel="alternate" hreflang="es" href="https://buenpuerto.online/"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://buenpuerto.online/pt-br/"/><xhtml:link rel="alternate" hreflang="en" href="https://buenpuerto.online/en/"/></url>
 </urlset>

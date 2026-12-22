@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://www.buenpuerto.online/sitemap.xml
+Disallow: /admin
+Disallow: /api/
+Sitemap: https://buenpuerto.online/sitemap.xml

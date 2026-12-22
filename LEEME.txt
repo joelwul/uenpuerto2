@@ -1,24 +1,4 @@
-BUEN PUERTO V52 — PORTFOLIO ACTUALIZADO
-
-Se agregaron dos proyectos a la categoría Sitios Web:
-- Trip & Save — https://tripandsave.net/
-- Cultura de Agua — https://culturadeagua.online/
-
-Cada tarjeta usa una captura de la página original mediante Thum.io y tiene
-mShots como segundo servicio de captura. Los servicios externos generan la
-imagen al visitar la página; no son capturas locales incluidas en el ZIP.
-Si el dominio de origen no está públicamente accesible para esos servicios,
-la vista previa no podrá mostrar el hero original.
-
-ESTRUCTURA PARA LA RAÍZ DEL REPOSITORIO VERCEL:
-- index.html
-- vercel.json
-- pt-br/index.html
-- buen_puerto_v45_assets/
-- LEEME.txt
-
-IMPORTANTE:
-Subir TODO el contenido del ZIP a la raíz del repositorio, sin crear una carpeta
-contenedora adicional. Mantener intacta la carpeta pt-br y sus archivos.
-
-Después de hacer commit y push, esperar el deployment de Vercel.
+BUEN PUERTO V55
+Portfolio: ocho proyectos con capturas locales de notebook y móvil, contexto presencial, acordeones y URL visible. Las ocho reseñas fueron confirmadas por el titular del sitio. Hero actualizado, WhatsApp flotante y contenido en ES/PT/EN.
+Admin privado: /admin. No enlazado desde navegación pública. Datos agregados, sin guardar IP o información ingresada en formularios.
+ACTIVACIÓN: Crear proyecto Supabase y ejecutar supabase/buen-puerto.sql. En Vercel (Production y Preview si corresponde), configurar SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, BP_ADMIN_PASSWORD (mín. 12 caracteres, única y robusta), BP_ADMIN_SESSION_SECRET (mín. 32 caracteres aleatorios). No guardar estos valores en GitHub. Redeploy. Verificar ingreso y registro de prueba. Mientras falte configuración, el sitio público funciona y el panel informa configuración pendiente, sin inventar datos.
