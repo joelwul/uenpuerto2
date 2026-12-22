@@ -3,7 +3,7 @@
   const lang=()=>document.documentElement.lang.slice(0,2);
   const labels={es:'Hola Buen Puerto. Me gustaría consultar por mi proyecto.',pt:'Olá Buen Puerto. Gostaria de conversar sobre meu projeto.',en:'Hello Buen Puerto. I’d like to discuss my project.'};
   const wa=document.querySelector('#bp-whatsapp');
-  const update=()=>{if(wa){wa.href='https://wa.me/554891089578?text='+encodeURIComponent(labels[lang()]||labels.es);wa.setAttribute('aria-label',lang()==='pt'?'Conversar pelo WhatsApp':lang()==='en'?'Chat on WhatsApp':'Conversar por WhatsApp')}};
+  const update=()=>{if(wa){wa.href='https://wa.me/5491131923742?text='+encodeURIComponent(labels[lang()]||labels.es);wa.setAttribute('aria-label',lang()==='pt'?'Conversar pelo WhatsApp':lang()==='en'?'Chat on WhatsApp':'Conversar por WhatsApp')}};
   const localized=()=>{update();const l=lang();let a=l==='pt'?['Anterior','Próximo','Abrir detalhe']:l==='en'?['Previous','Next','Open details']:['Anterior','Siguiente','Abrir detalle'];
     document.querySelector('[data-review-prev]')?.setAttribute('aria-label',a[0]);document.querySelector('[data-review-next]')?.setAttribute('aria-label',a[1]);
     document.querySelectorAll('[role="button"][aria-label^="Abrir detalle"],[role="button"][aria-label^="Open details"],[role="button"][aria-label^="Abrir detalhe"]').forEach((n,i)=>n.setAttribute('aria-label',a[2]+' '+(i+1)));
