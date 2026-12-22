@@ -5,11 +5,11 @@ const sign=p=>crypto.createHmac('sha256',secret()).update(p).digest('base64url')
 function token(){const p=Buffer.from(JSON.stringify({expires:Date.now()+8*3600e3,nonce:crypto.randomBytes(24).toString('hex')})).toString('base64url');return p+'.'+sign(p)}
 function logged(req){try{const v=(req.headers.cookie||'').split(/;\s*/).find(x=>x.startsWith('bp_admin='))?.slice(9),[p,s]=v.split('.');return !!p&&eq(sign(p),s)&&JSON.parse(Buffer.from(p,'base64url')).expires>Date.now()}catch{return false}}
 const cookie=(t,max)=>'bp_admin='+t+'; Max-Age='+max+'; Path=/api/admin; HttpOnly; Secure; SameSite=Strict';
-async function rpc(name,p){const key=process.env.SUPABASE_SERVICE_ROLE_KEY;const r=await fetch(process.env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(p)});if(!r.ok)throw Error('database');return r.json()}
+async function rpc(name,p){const key=(process.env.SUPABASE_SECRET_KEY||process.env.SUPABASE_SERVICE_ROLE_KEY);const r=await fetch(process.env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,...(key.startsWith('sb_secret_')?{}:{Authorization:'Bearer '+key}),'Content-Type':'application/json'},body:JSON.stringify(p)});if(!r.ok)throw Error('database');return r.json()}
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');
  const password=process.env.BP_ADMIN_PASSWORD;
- if(!secret()||secret().length<32||!password||password.length<12||!process.env.SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)return res.status(503).json({error:'Configuración pendiente. Revisá las variables privadas de Vercel y Supabase.'});
+ if(!secret()||secret().length<32||!password||password.length<12||!process.env.SUPABASE_URL||!(process.env.SUPABASE_SECRET_KEY||process.env.SUPABASE_SERVICE_ROLE_KEY))return res.status(503).json({error:'Configuración pendiente. Revisá las variables privadas de Vercel y Supabase.'});
  if(req.method==='POST'){
   try{if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)return res.status(403).json({error:'Origen inválido'})}catch{return res.status(403).end()}
   let b;try{b=typeof req.body==='string'?JSON.parse(req.body):req.body}catch{return res.status(400).end()}
